@@ -15,8 +15,8 @@ log = logging.getLogger(__name__)
 
 
 def _url() -> str | None:
-    return os.getenv("DATABASE_URL")
-
+    url = os.getenv("DATABASE_URL", "postgresql://calculator:calculator@127.0.0.1:5432/calculator")
+    return url
 
 def save_calculation(operation: str, a: float, b: float, result: float) -> None:
     """Store one calculation. Never raises: a DB outage must not break the calculator."""
