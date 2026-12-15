@@ -5,11 +5,13 @@ Usage:  py seed.py            (adds 8 sample rows)
 """
 
 import sys
+from pathlib import Path
 
 import psycopg
 
-# 127.0.0.1, not localhost: on Windows "localhost" tries IPv6 first and hangs.
-URL = "postgresql://calculator:calculator@127.0.0.1:5432/calculator"
+from util import build_url, load_env
+
+URL = build_url(load_env(Path(__file__).resolve().parent.parent / "Infra" / ".env"))
 
 SAMPLES = [
     ("add", 2, 3),

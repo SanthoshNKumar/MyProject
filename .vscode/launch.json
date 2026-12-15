@@ -20,6 +20,25 @@
       "cwd": "${workspaceFolder}/db_postgres",
       "console": "integratedTerminal",
       "justMyCode": true
+    },
+    {
+      "name": "Debug db_postgres/seed.py",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/db_postgres/seed.py",
+      "cwd": "${workspaceFolder}/db_postgres",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Debug db_postgres/seed.py --clear",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/db_postgres/seed.py",
+      "args": ["--clear"],
+      "cwd": "${workspaceFolder}/db_postgres",
+      "console": "integratedTerminal",
+      "justMyCode": true
     }
   ]
 }
