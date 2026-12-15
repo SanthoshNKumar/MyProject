@@ -14,3 +14,5 @@ if __name__ == '__main__':
             "SELECT id, operation, a, b, result, created_at FROM calculations ORDER BY id DESC LIMIT 10"
         ):
             print(row)
+
+    print("end")
