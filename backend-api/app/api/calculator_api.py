@@ -4,6 +4,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 from app.core.calculator import add, subtract, multiply, calculate
+from app.core.db import save_calculation, recent_calculations
 
 app = FastAPI(title="Calculator API", version="1.0.0")
 
@@ -21,7 +22,9 @@ class Result(BaseModel):
 
 
 def _respond(operation: str, func, body: Operands) -> Result:
-    return Result(operation=operation, a=body.a, b=body.b, result=func(body.a, body.b))
+    value = func(body.a, body.b)
+    save_calculation(operation, body.a, body.b, value)
+    return Result(operation=operation, a=body.a, b=body.b, result=value)
 
 
 @app.get("/health")
@@ -67,4 +70,14 @@ def calculate_endpoint(a: float, op: str, b: float):
         value = calculate(a, op, b)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
+    save_calculation(op, a, b, value)
     return Result(operation=op, a=a, b=b, result=value)
+
+
+@app.get("/history")
+def history(limit: int = 20):
+    """Most recent stored calculations (empty list when no database is configured)."""
+    try:
+        return recent_calculations(min(max(limit, 1), 100))
+    except Exception:
+        raise HTTPException(status_code=503, detail="Database unavailable")
