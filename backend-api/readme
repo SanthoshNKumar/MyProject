@@ -63,8 +63,6 @@ http://localhost:3000
 
 
 
-
-
 # Check the Volumns
 podman volume ls
 
@@ -109,3 +107,25 @@ podman run -d --name calculator-db `
 podman exec calculator-db psql -U calculator -d calculator -c "\dt"
 
 # run seed.py file to push sample data
+
+
+# Order of Conatiners to start before application starts using
+1. postgres
+2. backend-api
+3. ui
+
+
+# How to Debug the backend-api
+
+1. Create .Vscode/launch.config file
+2. Click F5
+3. curl.exe "http://127.0.0.1:8083/add?a=2&b=3"
+
+
+# application not working 
+## Fix : stop and start the services
+## Maintain the order of the service while starting
+## 
+PS C:\MyProject\db_postgres> podman stop backend-api calculator-ui calculator-db
+PS C:\MyProject\db_postgres> podman start calculator-db backend-api calculator-ui
+

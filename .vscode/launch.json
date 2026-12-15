@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name":"Python Debugger: Current File","type":"debugpy","request":"launch","program":"${file}","console":"integratedTerminal"},
+    {
+      "name": "Debug backend-api",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["app.api.calculator_api:app", "--host", "127.0.0.1", "--port", "8083", "--reload"],
+      "cwd": "${workspaceFolder}/backend-api",
+      "env": { "DATABASE_URL": "postgresql://calculator:calculator@127.0.0.1:5432/calculator" },
+      "justMyCode": true
+    },
+    {
+      "name": "Debug db_postgres/main.py",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/db_postgres/main.py",
+      "cwd": "${workspaceFolder}/db_postgres",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

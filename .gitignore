@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Node / UI build output
+node_modules/
+dist/
+
+# Secrets and local config (compose reads POSTGRES_PASSWORD from here)
+.env
+.env.*
+!.env.example
+
+# Editor settings (keep the shared debug config)
+.vscode/*
+!.vscode/launch.json
+
+# OS / logs / backups
+.DS_Store
+Thumbs.db
+*.log
+backup*.sql
