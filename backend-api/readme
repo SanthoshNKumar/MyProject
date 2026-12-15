@@ -60,3 +60,52 @@ curl.exe "http://127.0.0.1:8083/add?a=2&b=3"
 
 # Test on browser for ui
 http://localhost:3000
+
+
+
+
+
+# Check the Volumns
+podman volume ls
+
+# Inspect one volume
+podman volume inspect pgdata
+
+# See how much space each one uses
+podman system df -v
+
+# Delete the rows
+podman exec calculator-db psql -U calculator -d calculator -c "TRUNCATE calculations RESTART IDENTITY;"
+
+# Delete volumes (removes the whole database)
+# Note : A volume can't be deleted while a container uses it, so remove the container firs
+podman rm -f calculator-db
+podman volume rm pgdata
+podman volume rm pgdata infra_pgdata
+
+
+A volume is storage that lives outside the container, so the data survives when the container is deleted or replaced.
+
+Why you need one
+
+A container's own filesystem is temporary. If you delete the container, everything written inside it goes too. A database needs its files to outlive the container, so Postgres writes to a volume instead
+
+
+# Postgres
+cd c:\MyProject\db_postgres
+podman build -t calculator-db:1.0 .
+
+podman volume create calculator_pgdata
+
+podman run -d --name calculator-db `
+  -e POSTGRES_USER=calculator `
+  -e POSTGRES_PASSWORD=calculator `
+  -e POSTGRES_DB=calculator `
+  -v calculator_pgdata:/var/lib/postgresql/data `
+  -p 127.0.0.1:5432:5432 `
+  calculator-db:1.0
+
+# Test it
+podman exec calculator-db psql -U calculator -d calculator -c "\dt"
+
+# run seed.py file to push sample data
