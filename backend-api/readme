@@ -1,0 +1,62 @@
+﻿
+# Start the application
+PS C:\MyProject\backend-api> py -m uvicorn app.api.calculator_api:app --reload --port 8083
+
+# IN browser
+http://127.0.0.1:8083/add?a=2&b=3
+
+# In Git Bash
+curl.exe "http://127.0.0.1:8083/add?a=2&b=3"
+curl.exe "http://127.0.0.1:8083/subtract?a=5&b=3"
+curl.exe "http://127.0.0.1:8083/multiply?a=5&b=3"
+
+# In power shell
+PS C:\MyProject> curl.exe -X POST "http://127.0.0.1:8083/add" -H "Content-Type: application/json" -d '{""a"": 2, ""b"": 3}'
+
+# Run Test cases
+PS C:\MyProject\backend-api> py -m pytest tests/test_calculator_api.py -v
+
+# Run one test
+py -m pytest tests/test_calculator_api.py::test_health -v
+py -m pytest tests/test_calculator_api.py::test_calculate_ok -v
+
+# Run tests by name pattern
+py -m pytest tests/test_calculator_api.py -k "get_operations" -v
+
+# Run everything (both test files)
+py -m pytest -v
+
+
+# Run frontend or ui application
+PS C:\MyProject\ui> npm run dev
+
+** Note backend-url mentioned in the file "ui/vite.config.ts"
+
+# Test frontend ui http://localhost:5173/
+
+
+## Build and Run Images and Containers
+
+#1. Build the images
+cd c:\MyProject\backend-api
+podman build -t backend-api .
+
+cd c:\MyProject\ui
+podman build -t calculator-ui:1.0 .
+
+#2. Create the shared network (once)
+podman network create calculator-net
+
+# 3. Run the containers on that network
+podman run -d --name backend-api --network calculator-net -p 8083:8083 backend-api
+podman run -d --name calculator-ui --network calculator-net -p 3000:80 calculator-ui:1.0
+
+
+# Test in browser
+http://127.0.0.1:8083/add?a=2&b=3
+http://172.20.47.196:8083/add?a=2&b=3
+
+curl.exe "http://127.0.0.1:8083/add?a=2&b=3"
+
+# Test on browser for ui
+http://localhost:3000
